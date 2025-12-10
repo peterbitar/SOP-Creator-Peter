@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation Recorder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Documentation Recorder</h1>
+      <div class="recording-control">
+        <button id="toggleRecording" class="btn btn-primary">
+          <span id="recordingStatus">Start Recording</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="steps-section">
+      <div class="steps-header">
+        <h2>Recorded Steps</h2>
+        <button id="clearSteps" class="btn btn-secondary btn-small">Clear All</button>
+      </div>
+      <div id="stepsList" class="steps-list">
+        <p class="empty-state">No steps recorded yet. Start recording to capture interactions.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="exportPDF" class="btn btn-success" disabled>Export as PDF</button>
+    </div>
+  </div>
+
+  <script src="jspdf.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
+
