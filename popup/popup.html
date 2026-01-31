@@ -17,18 +17,58 @@
       </div>
     </header>
 
-    <div class="steps-section">
-      <div class="steps-header">
-        <h2>Recorded Steps</h2>
-        <button id="clearSteps" class="btn btn-secondary btn-small">Clear All</button>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="current">Current Recording</button>
+      <button class="tab-btn" data-tab="saved">Saved Recordings</button>
+    </div>
+
+    <div class="tab-content active" id="currentTab">
+      <div class="steps-section">
+        <div class="steps-header">
+          <h2>Recorded Steps</h2>
+          <button id="clearSteps" class="btn btn-secondary btn-small">Clear All</button>
+        </div>
+        <div id="stepsList" class="steps-list">
+          <p class="empty-state">No steps recorded yet. Start recording to capture interactions.</p>
+        </div>
       </div>
-      <div id="stepsList" class="steps-list">
-        <p class="empty-state">No steps recorded yet. Start recording to capture interactions.</p>
+
+      <div class="actions">
+        <button id="saveRecording" class="btn btn-secondary" disabled>Save Recording</button>
+        <button id="exportPDF" class="btn btn-success" disabled>Export as PDF</button>
       </div>
     </div>
 
-    <div class="actions">
-      <button id="exportPDF" class="btn btn-success" disabled>Export as PDF</button>
+    <div class="tab-content" id="savedTab">
+      <div class="saved-recordings-section">
+        <div class="saved-recordings-header">
+          <h2>Saved Recordings</h2>
+          <input type="text" id="searchRecordings" placeholder="Search recordings..." class="search-input">
+        </div>
+        <div id="savedRecordingsList" class="saved-recordings-list">
+          <p class="empty-state">No saved recordings yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Recording Modal -->
+    <div id="saveModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Save Recording</h3>
+          <button class="modal-close" id="closeSaveModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label for="recordingName">Recording Name:</label>
+          <input type="text" id="recordingName" placeholder="Enter recording name..." maxlength="100">
+          <label for="recordingCategory">Category (optional):</label>
+          <input type="text" id="recordingCategory" placeholder="e.g., Login Process, Checkout Flow" maxlength="50">
+          <div class="modal-actions">
+            <button id="confirmSave" class="btn btn-success">Save</button>
+            <button id="cancelSave" class="btn btn-secondary">Cancel</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
